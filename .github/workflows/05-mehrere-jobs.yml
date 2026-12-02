@@ -33,3 +33,8 @@ jobs:
         env:
           FEHLER: ${{ needs.zaehlen.outputs.fehler }}
         run: echo "Der Job zaehlen meldet $FEHLER Fehler"
+  abschluss:
+    runs-on: ubuntu-latest
+    needs: [melden, parallel-a]
+    steps:
+      - run: echo "Workflow abgeschlossen"
